@@ -28,13 +28,23 @@ public class TrGetterService {
     private Instant tokenExpiresAt = Instant.EPOCH;
 
     /**
-     * 거래내역(취소 제외, 오래된 순)을 Mudaeng /balance/toss 요청 형식으로 반환
+     * 계좌 목록 순서대로 계좌별 거래내역(취소 제외, 오래된 순)을 반환 (계좌가 없으면 빈 리스트)
      */
-    public MudaengRegistToss getTossTransactions(String clientId, String clientSecret) {
-        var transactionList = getTransactions(clientId, clientSecret).stream().filter(Predicate.not(Transaction::isCancellation)).toList();
-        return MudaengRegistToss.builder()
-                .transactionList(transactionList.reversed().stream().map(MudaengTossTransaction::from).toList())
-                .build();
+    public List<MudaengRegistToss> getTossTransactions(String clientId, String clientSecret) {
+        List<AccountInfo> accounts = getAccounts(clientId, clientSecret).getResult();
+        if (accounts == null) {
+            return List.of();
+        }
+        return accounts.stream()
+                .map(account -> MudaengRegistToss.builder()
+                        .accountSeq(account.getAccountSeq())
+                        .transactionList(getTransactions(account.getAccountSeq()).stream()
+                                .filter(Predicate.not(Transaction::isCancellation))
+                                .toList().reversed().stream()
+                                .map(MudaengTossTransaction::from)
+                                .toList())
+                        .build())
+                .toList();
     }
 
     /**
@@ -46,14 +56,9 @@ public class TrGetterService {
     }
 
     /**
-     * 거래내역 조회 - 계좌 목록의 첫 번째 계좌 seq를 X-Tossinvest-Account 헤더로 사용
+     * 계좌 1개의 거래내역 전체 조회 (토스 응답 순서 그대로, accountSeq를 X-Tossinvest-Account 헤더로 사용)
      */
-    public List<Transaction> getTransactions(String clientId, String clientSecret) {
-        List<AccountInfo> accounts = getAccounts(clientId, clientSecret).getResult();
-        if (accounts == null || accounts.isEmpty()) {
-            throw new IllegalStateException("조회 가능한 계좌가 없습니다.");
-        }
-        int accountSeq = accounts.getFirst().getAccountSeq();
+    private List<Transaction> getTransactions(int accountSeq) {
         Transactions tr = null;
         List<Transaction> transactionList = new ArrayList<>();
         do {
