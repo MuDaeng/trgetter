@@ -8,6 +8,9 @@ kis:
   # 모의투자: https://openapivts.koreainvestment.com:29443 + mock: true
   base-url: https://openapi.koreainvestment.com:9443
   mock: false
+kiwoom:
+  # 모의투자: https://mockapi.kiwoom.com
+  base-url: https://api.kiwoom.com
 springdoc:
   swagger-ui:
     groups-order: DESC
