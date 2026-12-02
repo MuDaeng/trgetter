@@ -4,6 +4,10 @@ server:
 spring:
   application:
     name: trgetter
+kis:
+  # 모의투자: https://openapivts.koreainvestment.com:29443 + mock: true
+  base-url: https://openapi.koreainvestment.com:9443
+  mock: false
 springdoc:
   swagger-ui:
     groups-order: DESC
