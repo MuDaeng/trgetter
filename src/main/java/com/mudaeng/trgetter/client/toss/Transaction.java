@@ -42,6 +42,7 @@ public class Transaction {
     private boolean settled;
     /** KST, 미정산이면 null */
     private OffsetDateTime transactionTime;
+    /** 필드명을 isCancellation으로 하면 Lombok getter(isCancellation())와 별개인 "cancellation"이 중복 직렬화됨 */
     @JsonProperty("isCancellation")
-    private boolean isCancellation;
+    private boolean cancellation;
 }

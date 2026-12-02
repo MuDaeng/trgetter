@@ -35,8 +35,9 @@ public class MudaengTossTransaction {
     private boolean settled;
     /** ISO 8601 (+09:00), 미정산이면 null */
     private String transactionTime;
+    /** 필드명을 isCancellation으로 하면 Lombok getter(isCancellation())와 별개인 "cancellation"이 중복 직렬화됨 */
     @JsonProperty("isCancellation")
-    private boolean isCancellation;
+    private boolean cancellation;
 
     public static MudaengTossTransaction from(Transaction t) {
         return MudaengTossTransaction.builder()
@@ -58,7 +59,7 @@ public class MudaengTossTransaction {
                 .settled(t.isSettled())
                 .transactionTime(t.getTransactionTime() == null ? null
                         : t.getTransactionTime().format(DateTimeFormatter.ISO_OFFSET_DATE_TIME))
-                .isCancellation(t.isCancellation())
+                .cancellation(t.isCancellation())
                 .build();
     }
 
