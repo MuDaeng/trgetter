@@ -43,7 +43,7 @@ public class MudaengTossTransaction {
         return MudaengTossTransaction.builder()
                 .transactionType(t.getTransactionType())
                 .marketCountry(t.getMarketCountry())
-                .currency(t.getCurrency())
+                .currency(currency(t.getCurrency(), t.getMarketCountry()))
                 .symbol(t.getSymbol())
                 .assetClass(t.getAssetClass())
                 .isinCode(t.getIsinCode())
@@ -61,6 +61,14 @@ public class MudaengTossTransaction {
                         : t.getTransactionTime().format(DateTimeFormatter.ISO_OFFSET_DATE_TIME))
                 .cancellation(t.isCancellation())
                 .build();
+    }
+
+    /** 통화가 비면 시장 국가로 채움 (KR -> KRW, US -> USD, 그 외는 그대로) */
+    private static String currency(String currency, String marketCountry) {
+        if (currency != null && !currency.isBlank()) return currency.trim();
+        if ("KR".equals(marketCountry)) return "KRW";
+        if ("US".equals(marketCountry)) return "USD";
+        return currency;
     }
 
     /** 지수 표기(1E+1)가 나오지 않도록 toPlainString 사용 */

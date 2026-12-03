@@ -47,6 +47,7 @@ curl http://127.0.0.1:8081/tr/toss \
 - 포함하는 거래 유형: `BUY`, `SELL`, `SECURITIES_TRANSFER_IN`, `SECURITIES_TRANSFER_OUT` (이벤트·소수점 주식 입고 등)
 - 취소 거래는 빼고, 오래된 거래부터 정렬합니다.
 - 금액·수량은 십진수 문자열(`"123.45"`)이고, `commission`·`tax`는 값이 없으면 `"0"`입니다.
+- `currency`가 비어 오면 `marketCountry`가 `KR`이면 `KRW`, `US`이면 `USD`로 채웁니다.
 - 계좌가 없으면 `[]`를 돌려줍니다.
 - 각 원소의 `transactionList`는 Mudaeng `/balance/toss` 요청 본문의 `transactionList`와 같은 형식입니다.
 
