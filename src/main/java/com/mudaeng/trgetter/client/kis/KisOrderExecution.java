@@ -62,12 +62,23 @@ public class KisOrderExecution {
                 .symbol(c.getPdno())
                 .name(c.getPrdtName())
                 .exchange(blankToNull(c.getOvrsExcgCd()))
-                .currency(blankToNull(c.getTrCrcyCd()))
+                .currency(overseasCurrency(c))
                 .orderQuantity(decimal(c.getFtOrdQty()))
                 .executedQuantity(decimal(c.getFtCcldQty()))
                 .executedPrice(decimal(c.getFtCcldUnpr3()))
                 .executedAmount(decimal(c.getFtCcldAmt3()))
                 .build();
+    }
+
+    /** 미국 거래소 코드 (주문체결 응답 기준 NASD/NYSE/AMEX, 일부 API는 NAS/NYS/AMS) */
+    private static final java.util.Set<String> US_EXCHANGES = java.util.Set.of("NASD", "NYSE", "AMEX", "NAS", "NYS", "AMS");
+
+    /** 통화가 비어 있으면 미국 거래소는 USD, 그 외는 null */
+    private static String overseasCurrency(KisOverseasCcld c) {
+        String currency = blankToNull(c.getTrCrcyCd());
+        if (currency != null) return currency;
+        String exchange = blankToNull(c.getOvrsExcgCd());
+        return exchange != null && US_EXCHANGES.contains(exchange) ? "USD" : null;
     }
 
     /** 체결수량이 0보다 큰지 (KIS 숫자 문자열 기준) */
