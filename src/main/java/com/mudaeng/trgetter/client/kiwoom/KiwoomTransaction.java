@@ -68,7 +68,8 @@ public class KiwoomTransaction {
                 .isinCode(blankToNull(t.getIsinCode()))
                 .name(blankToNull(t.getStkNm()))
                 .exchange(blankToNull(t.getStexNm()))
-                .currency(blankToNull(t.getCrncCode()))
+                // ust21100은 미국주식 전용이라 통화가 비면 USD
+                .currency(t.getCrncCode() == null || t.getCrncCode().isBlank() ? "USD" : t.getCrncCode().trim())
                 .quantity(text(decimal(t.getDealQty())))
                 .price(text(decimal(t.getUvExrt())))
                 .amount(text(decimal(t.getFcDealAmt())))
