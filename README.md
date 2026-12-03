@@ -241,6 +241,8 @@ curl "http://127.0.0.1:8081/tr/kiwoom?startDate=2026-01-01" \
 ]
 ```
 
+`currency`는 키움이 통화를 비워 보내면 국내는 `KRW`, 미국은 `USD`로 채웁니다.
+
 모의투자는 `application.yml`의 `kiwoom.base-url`을 `https://mockapi.kiwoom.com`으로 바꾸면 됩니다.
 
 ## 주의사항
